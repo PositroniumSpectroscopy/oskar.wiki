@@ -61,7 +61,7 @@ specified in the `Save Base` array (Settings tab of sequencer.vi). Specifying mo
 used to duplicate data recording. This HDF5 file (or files) is that which data acquisition programs are
 directed to for recording data; the path is distributed by sequencer.vi using the global variable H5.
 When a run is started it will raise a dialogue that allows the user to record information regarding the
-Author and Description. This information is written to attributes of the data le. Details written
+Author and Description. This information is written to attributes of the data file. Details written
 here often prove very useful during subsequent analysis.
 
 1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
