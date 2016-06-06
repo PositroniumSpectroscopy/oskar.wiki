@@ -38,6 +38,9 @@ which constitutes an experimental RUN.
 
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
 
+
+
+## Running sequences
 A sequence file is loaded into sequencer.vi by entering its file path into SEQ File (*.osq) on the
 Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the
 names and values of VARs in the series; this list is updated by pressing Refresh. The parameter Acquire
