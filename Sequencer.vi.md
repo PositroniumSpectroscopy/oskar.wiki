@@ -11,6 +11,8 @@ batch analysis.
 
 This version of sequencer.vi has been rewritten for generically conducting experiments/ data acquisition with control over many variables. No hardware drivers are included, however, the VARs and data acquisition system can be rapidly adapted to control/ coordinate fairly complex experiments.
 
+1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
+
 ## Overview
 The basic premise of sequencer.vi is to read experimental scripts, i.e., sequence files (see below), which
 describe how parameters should be changed during a measurement series. The program then ensures
@@ -63,5 +65,3 @@ directed to for recording data; the path is distributed by sequencer.vi using th
 When a run is started it will raise a dialogue that allows the user to record information regarding the
 Author and Description. This information is written to attributes of the data file. Details written
 here often prove very useful during subsequent analysis.
-
-1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
