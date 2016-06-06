@@ -51,17 +51,17 @@ If shuffle is selected when run is pressed then the lines are randomly reordered
 If Run is pressed when SEQ File is empty, the sequencer will not attempt to set any VARs but will otherwise continue as normal (this can be used if you just want to save data without setting anything, e.g., to monitor stability or to quickly record a few images).
 
 The `History` Tab contains a list of all sequence file names and the times which they were run. You
-can cycle SEQ File (*.osq) over previously ran les by hovering over it and scrolling your mouse wheel
-(press `Refresh' to reload the sequence).
+can cycle SEQ File (*.osq) over previously ran files by hovering over it and scrolling your mouse wheel
+(press Refresh to reload the sequence).
 
 ## Saving
-The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5' le relating
+The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5` le relating
 to a given run are recorded, is built during initialisation by date path h5.vi, using the RID and base(s)
-specified in the `Save Base' array (Settings tab of sequencer.vi). Specifying more than one base can be
+specified in the `Save Base` array (Settings tab of sequencer.vi). Specifying more than one base can be
 used to duplicate data recording. This HDF5 le (or files) is that which data acquisition programs are
 directed to for recording data; the path is distributed by sequencer.vi using the global variable H5.
 When a run is started it will raise a dialogue that allows the user to record information regarding the
-\Author" and \Description". This information is written to attributes of the data le. Details written
+Author and Description. This information is written to attributes of the data le. Details written
 here often prove very useful during subsequent analysis.
 
 1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
