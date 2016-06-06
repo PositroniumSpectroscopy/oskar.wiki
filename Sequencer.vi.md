@@ -29,7 +29,7 @@ elements of this array are called `lines`, and these are simply clusters with on
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
 
 ## Running sequences
-The execution of a sequence constitutes an experimental run identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  Together the RID and SQUID are used to map data to VARs.
+The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  Together the RID and SQUID are used to map data to VARs.
 
 A sequence file is loaded into sequencer.vi by entering its file path into SEQ File (*.osq) on the
 Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the
