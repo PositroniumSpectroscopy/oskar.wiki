@@ -18,7 +18,7 @@ communication (which is delegated to VAR vi's). This modular approach makes exte
 The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
 configuration of the experimental variables that one wishes to set.
 
-The osq files are stored as xml that contains an array called SEQs. Each of the 
+The osq files are stored as xml and contain an array called SEQs. Each of the 
 elements of this array are called `lines`, and these are simply clusters with only two fields,
 * `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer as it is being run, and can be modified to add relevant information to the attribute record (e.g., "ignore - laser was blocked"). 
 * `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
