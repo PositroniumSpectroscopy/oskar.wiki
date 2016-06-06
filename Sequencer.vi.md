@@ -3,11 +3,8 @@ A tool for conducting experimental series.
 ## History
 The openseq version of sequencer.vi was written to parse configuration files for an FPGA and analogue output device, which together were used to control a series of electrodes for a positron trap [1]. The program acted as a bridge between the simple text files and device drivers, providing a way to automatically run series of experiments where timings and voltages could be systematically varied. A simple system for control of ancillary devices (e.g. a waveform generator) was integrated into the sequencer using VARS. The VARS system was designed to flexibly accommodate any number of additional devices without requiring modication to the sequencer.vi code. The program modder.vi was written to automatically generate thousands of sequence files for investigating very large parameter spaces.
 
-As well as conducting control of hardware, the sequencer is used as a hub for a data acquisition
-framework based on the HDF5 format. By generating unique run IDs (RID) and hdf5 files for every
-series of experiments it executes, the sequencer can coordinate programs written for data acquisition
-(e.g. from cameras/ oscilloscopes) to organise the recording of data into a structure suitable for
-batch analysis.
+As well as conducting control of hardware, the sequencer is used as a hub for a data acquisition framework based on the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition
+(e.g. from cameras/ oscilloscopes), to organise the recording of data into a structure suitable for batch analysis.
 
 This version of sequencer.vi has been rewritten for generically conducting experiments/ data acquisition with control over many variables. No hardware drivers are included, however, the VARs and data acquisition system can be rapidly adapted to control/ coordinate fairly complex experiments.
 
