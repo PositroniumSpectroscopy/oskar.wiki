@@ -1,6 +1,6 @@
 oskar [1] is a collection of tools written using LabVIEW 2013 [2]. It is designed to assist in coordinating hardware control and to provide a framework for acquired data using [HDF5](https://www.hdfgroup.org/why_hdf/) [3].  
 
-Essentially, oskar is a tool for running experiments. It was designed with a focus on:
+Essentially, oskar is a tool for running experiments, with a focus on:
 *  extensibility (it should be reasonably easy to add new control/ DAQ hardware)
 *  structuring acquired data
 *  explicitly pairing data with metadata (attributes)
