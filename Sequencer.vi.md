@@ -20,7 +20,7 @@ configuration of the experimental variables that one wishes to set.
 
 The osq files are stored as xml and contain an array called SEQs. Each of the 
 elements of this array are called `lines`, and these are simply clusters with only two fields,
-* `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer as it is being run, and can be modified to add relevant information to the attribute record for the actual experiments (e.g., "ignore this point - laser was blocked"). 
+* `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer.vi as it is being run, and can be modified to add relevant information to the attribute record for the actual experiment (e.g., "ignore this point - laser was blocked"). 
 * `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
