@@ -14,25 +14,17 @@ This version of sequencer.vi has been rewritten for generically conducting exper
 1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
 
 ## Overview
-The basic premise of sequencer.vi is to read experimental scripts, i.e., sequence files (see below), which
-describe how parameters should be changed during a measurement series. The program then ensures
-that the requested conditions (VARS) are met at the right time, and that any data acquisition software
-is informed of how to save data so that it can be mapped back to these conditions. sequencer.vi is
-effectively the conductor of an experimental measurement and does not perform the actual hardware
-communication (which is delegated to individual VAR vi's). This modular approach makes extending
-control to new instruments relatively painless.
+The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware
+communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
 ## Sequence files
 The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
 configuration of the experimental variables that one wishes to set.
 
-The osq files are stored as xml and within which each line is an element of an array called SEQs. Each of these
-elements are clusters that contain only two fields,
-* `Comment` (string) does nothing but provide a way to add a comment to each line)
-* `VAR Array` two column array of strings. The first column contains every
-VAR name relevant to a given experiment and the second each corresponding value. 
-
-Each line corresponds to one measurement configuration. A series of lines make up the sequence (i.e., a collection of measurement conditions).
+The osq files are stored as xml that contains an array called SEQs. Each of the 
+elements of this array are called `lines`, and these are simply clusters with only two fields,
+* `Comment` (string). Does nothing but provide a way to add a comment to each line.
+* `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
 
