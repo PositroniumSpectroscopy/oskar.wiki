@@ -50,7 +50,7 @@ If shuffle is selected when run is pressed then the lines are randomly reordered
 
 If Run is pressed when SEQ File is empty, the sequencer will not attempt to set any VARs but will otherwise continue as normal (this can be used if you just want to save data without setting anything, e.g., to monitor stability or to quickly record a few images).
 
-The `History` Tab contains a list of all sequence file names and the times which they were run. You
+The `History` tab contains a list of all sequence file names and the times which they were run. You
 can cycle SEQ File (*.osq) over previously ran files by hovering over it and scrolling your mouse wheel
 (press Refresh to reload the sequence).
 
