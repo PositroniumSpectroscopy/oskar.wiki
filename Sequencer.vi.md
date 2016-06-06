@@ -27,18 +27,15 @@ The sequence file (*.osq) provides a means to script a simple experiment. Every 
 configuration of the experimental variables that one wishes to set, and recorded data is mapped to these
 using a sequence ID (SQUID) that iterates as each configuration is executed in turn.
 
-The osq files are stored as xml and each line is an element of an array called SEQs. Each of these
-elements are clusters that, in the simplest case (see section B for possible extensions), contain only a
-string called Comment and an array called VAR Array. The former does nothing but provide a way to
-add a comment to each line; the latter is a two column string array: the first column contains every
-VAR name relevant to a given experiment and the second each corresponding value. This cluster is
-called a sequence line, each of which correspond to one measurement configuration of variables. A
-series of lines make up the sequence (i.e., a collection of measurement conditions), the execution of
-which constitutes an experimental RUN. 
+The osq files are stored as xml and within which each line is an element of an array called SEQs. Each of these
+elements are clusters that contain only two fields,
+* `Comment` (string) does nothing but provide a way to add a comment to each line)
+* `VAR Array` two column array of strings. The first column contains every
+VAR name relevant to a given experiment and the second each corresponding value. 
+
+Each line corresponds to one measurement configuration. A series of lines make up the sequence (i.e., a collection of measurement conditions). The execution of a sequence constitutes an experimental run. 
 
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
-
-
 
 ## Running sequences
 A sequence file is loaded into sequencer.vi by entering its file path into SEQ File (*.osq) on the
