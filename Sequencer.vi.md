@@ -34,20 +34,16 @@ The execution of a sequence constitutes an experimental run, identified by the R
 A sequence file is loaded into sequencer.vi by entering its file path into SEQ File (*.osq) on the
 Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the
 names and values of VARs in the series; this list is updated by pressing Refresh. The parameter Acquire
-should be set to the amount of time that data will be recorded for per line before proceeding to the next.
+sets the amount of time that data will be recorded for per line before proceeding to the next.
 Loops sets the number of times that the sequencer should loop over the whole series.
 
-When Run is pressed a time-stamp is used to create a RID (%Y%m%d %H%M%S) that uniquely indentifies the measurement series. The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (Elapsed > Acquire), then
-continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested
-loops.
+When Run is pressed a time-stamp is used to create the RID (%Y%m%d %H%M%S). The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (Elapsed > Acquire), then it continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested loops.
 
 If shuffle is selected when run is pressed then the lines are randomly reordered at the start of every loop, and successive loops will be ordered differently.  
 
 If Run is pressed when SEQ File is empty, the sequencer will not attempt to set any VARs but will otherwise continue as normal (this can be used if you just want to save data without setting anything, e.g., to monitor stability or to quickly record a few images).
 
-The `History` tab contains a list of all sequence file names and the times which they were run. You
-can cycle SEQ File (*.osq) over previously ran files by hovering over it and scrolling your mouse wheel
-(press Refresh to reload the sequence).
+The `History` tab contains a list of all sequence file names and the times they were run. You can cycle SEQ File (*.osq) over previously ran files by hovering over it and scrolling your mouse wheel (press Refresh to reload the sequence).
 
 ## Saving
 The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5` file relating
