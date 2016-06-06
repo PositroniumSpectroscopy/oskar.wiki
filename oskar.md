@@ -1,5 +1,3 @@
-# oskar
-
 oskar [1] is a collection of tools written using LabVIEW 2013 [2]. It is designed to assist in coordinating hardware control and to provide a framework for acquired data using [HDF5](https://www.hdfgroup.org/why_hdf/) Hierarchical Data Format (HDF) [3].  Essentially, it is a tool for running experiments. It was designed with a focus on: extensibility (it should be reasonably easy to add new control/ DAQ hardware); on sensibly structuring acquired data; and explicitly pairing data with the metadata (attributes) needed to describe it.
 
 The code was written by Adam Deller at University College London for experiments in laser spectroscopy of positronium. Some features are conceptually based on a program he developed at Swansea University (openseq), which was originally inspired by a similar system invented by Aled Isaac.  Many of the features of openseq were hashed out with feedback and help from Tim Mortensen. Much of the testing of oskar was done by Ben Cooper and Alberto Munoz Alonso.    HDF5 support is provided by the [h5labview](http://h5labview.sourceforge.net/) library developed by Martijn Jasperse.
