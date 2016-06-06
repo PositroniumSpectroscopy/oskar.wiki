@@ -60,8 +60,8 @@ can cycle SEQ File (*.osq) over previously ran files by hovering over it and sc
 (press Refresh to reload the sequence).
 
 ## Saving
-The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5` le relating
-to a given run are recorded, is built during initialisation by date path h5.vi, using the RID and base(s)
+The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5` file relating
+to a given run are recorded, is built during initialisation by date_path_h5.vi, using the RID and base(s)
 specified in the `Save Base` array (Settings tab of sequencer.vi). Specifying more than one base can be
 used to duplicate data recording. This HDF5 file (or files) is that which data acquisition programs are
 directed to for recording data; the path is distributed by sequencer.vi using the global variable H5.
