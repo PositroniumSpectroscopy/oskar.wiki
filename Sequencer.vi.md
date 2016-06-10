@@ -1,17 +1,10 @@
 A tool for conducting experimental series.
 
-## History
-The openseq version of sequencer.vi was written to parse configuration files for an FPGA and analogue output device, which together were used to control a series of electrodes for a positron trap [1]. The program acted as a bridge between the simple text files and device drivers, providing a way to automatically run series of experiments where timings and voltages could be systematically varied. A simple system for control of ancillary devices (such as a waveform generator) was integrated into the sequencer using VARS. The VARS system was designed to flexibly accommodate any number of additional devices without requiring modification to the sequencer.vi code.
+## Overview
+The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
 As well as conducting control of hardware, the sequencer is used as a hub for a data acquisition framework based on the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition
 (e.g. from cameras/ oscilloscopes), to organise the recording of data into a structure suitable for batch analysis.
-
-This version of sequencer.vi has been rewritten for generically conducting experiments/ data acquisition with control over many variables. No hardware drivers are included, however, the VARs and data acquisition system can be rapidly adapted to control/ coordinate fairly complex experiments.
-
-1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
-
-## Overview
-The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
 ## Sequence files
 The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
