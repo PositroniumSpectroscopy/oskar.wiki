@@ -2,7 +2,7 @@ Introduction, acknowledgements, and excuses.
 
 ***
 
-oskar [1] is a collection of tools written using LabVIEW 2013 [2]. The project is designed to assist in coordinating hardware control and to provide a framework for acquired data using [HDF5](https://www.hdfgroup.org/why_hdf/) [3].  
+oskar [1] is a collection of tools written using LabVIEW 2013 [2]. The project is designed to assist in coordinating hardware and to provide a framework for acquired data using [HDF5](https://www.hdfgroup.org/why_hdf/) [3].  
 
 ![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/oskar.png)
 
