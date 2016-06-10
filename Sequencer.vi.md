@@ -37,7 +37,7 @@ The `History` tab contains a list of all sequence file names and the times they
 
 ![sequencer](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/sequencer.png)
 
-## Saving
+## Saving data
 
 Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of sequencer.vi.  If more than one base is listed the data will be duplicated. 
 
