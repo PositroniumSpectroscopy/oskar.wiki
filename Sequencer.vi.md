@@ -34,7 +34,7 @@ names and values of VARs in the series; this list is updated by pressing Refresh
 sets the amount of time that data will be recorded for per line before proceeding to the next.
 Loops sets the number of times that the sequencer should loop over the whole series.
 
-When Run is pressed a time-stamp is used to create the RID (%Y%m%d %H%M%S). The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (Elapsed > Acquire), then it continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested loops.
+When Run is pressed a time-stamp is used to create the RID (%Y%m%d_%H%M%S). The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (Elapsed > Acquire), then it continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested loops.
 
 If shuffle is selected when run is pressed then the lines are randomly reordered at the start of every loop, and successive loops will be ordered differently.  
 
