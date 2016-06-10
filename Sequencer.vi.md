@@ -1,10 +1,9 @@
 A tool for conducting experimental series.
 
 ## Overview
-The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
+The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during an experiment. The program ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. It is effectively the conductor of an experiment and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
-As well as conducting control of hardware, the sequencer is used as a hub for a data acquisition framework based on the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition
-(e.g. from cameras/ oscilloscopes), to organise the recording of data into a structure suitable for batch analysis.
+The sequencer is also used as a hub for data acquisition using the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition (e.g. from cameras/ oscilloscopes), and to organise the recording of data into a structure suitable for batch analysis.
 
 ## Sequence files
 The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
@@ -16,6 +15,8 @@ elements of this array are called `lines`, and these are simply clusters with on
 * `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
 As a simple example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
+
+Modder.vi. is a program for easily generating sequence files that cover large parameter spaces. 
 
 ## Running sequences
 The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  Together the RID and SQUID are used to map data to VARs.
