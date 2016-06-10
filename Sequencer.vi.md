@@ -50,6 +50,6 @@ Data is saved to the directory listed in the in the `Save Base` array on the _Se
 When a run is started it will raise a dialogue that allows the user to record information regarding the
 Author and Description. This information is saved as attributes of the file.
 
-For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The VAR values corresponding to the SQUID are saved as attributes of the group.  Data acquired during the SQUID acquisition period are saved inside of the group; datasets are therefore intrinsically associated with their experimental settings.
+For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The VAR values corresponding to the SQUID are saved as attributes of the group.  Data acquired during the SQUID acquisition period are saved inside of the group; datasets are thus intrinsically associated with their experimental settings.  Attributes can also be written to the individual datasets, e.g., to record camera settings.
 
 To prevent read/ write conflicts data acquisition programs should acquire the semaphore `hdf5` before opening the H5 file.
