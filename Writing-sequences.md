@@ -2,7 +2,7 @@ Building sequence files to perform experiments.
 ***
 
 ## Editor.vi
-**simple sequence writing**
+**advanced sequence writing**
 
 The editor provides an easy way to read/ write xml files containing sequences (.osq).  Each sequence contains an array, every element of which is a cluster that, in the simplest case, contains a comment field and the VAR_array, e.g.
 
