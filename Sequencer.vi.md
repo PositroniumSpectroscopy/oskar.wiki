@@ -44,11 +44,12 @@ The `History` tab contains a list of all sequence file names and the times they
 ![sequencer](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/sequencer.png)
 
 ## Saving
-The folder `./[YYYY]/[MM]/[DD]/[RID]/`, wherein a copy of the osq and the `[RID] raw.h5` file relating
-to a given run are recorded, is built during initialisation by date_path_h5.vi, using the RID and base(s)
-specified in the `Save Base` array (Settings tab of sequencer.vi). Specifying more than one base can be
-used to duplicate data recording. This HDF5 file (or files) is that which data acquisition programs are
-directed to for recording data; the path is distributed by sequencer.vi using the global variable H5.
+
+Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of sequencer.vi.  If more than one base is listed the data will be duplicated. For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. This HDF5 file (or files) is that which data acquisition programs are directed to for recording data. The path is distributed by sequencer.vi using the global variable H5.
+
 When a run is started it will raise a dialogue that allows the user to record information regarding the
-Author and Description. This information is written to attributes of the data file. Details written
-here often prove very useful during subsequent analysis.
+Author and Description. This information is saved as attributes of the file.
+
+For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The VAR values corresponding to the SQUID are saved as attributes of the group.  Data acquired during the SQUID acquisition period are saved inside of the group; datasets are therefore intrinsically associated with their experimental settings.
+
+To prevent read/ write conflicts data acquisition programs should acquire the semaphore `hdf5` before opening the H5 file.
