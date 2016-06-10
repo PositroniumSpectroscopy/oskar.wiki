@@ -15,7 +15,7 @@ The code was written by Adam Deller at University College London for experiments
 
 To make use of oskar some experience writing in G (LabVIEW code) is essential. The project is useless without control hardware and data acquisition devices, but no drivers have been included. You will need to interface hardware drivers to work with oskar, however, this is a fairly simple process and examples are included.  Once you have successfully  built the controls you need, sequencer.vi solves the problem of covering large parameter spaces systematically and flexibly.  There is very little going on under the hood (see [this page](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) for an overview, or appendix~\ref{sex:pseudo} for a simplistic pseudo-code version),  nonetheless, you will need a decent grasp of LabVIEW to be able to inspect the code and modify it to suit your needs.
 
-Also, please bear-in-mind that I am not a professional LabVIEW developer and none of the VIs are necessarily examples of good coding practice. Though I've found oskar is generally very stable and easy to use (once you know the basics), be sure to test everything thoroughly for yourself and be vigilant for unexpected behaviour!
+Also, bear-in-mind that I am not a professional LabVIEW developer and none of the VIs are necessarily examples of good coding practice. Though I've found oskar is generally very stable and easy to use (once you know the basics), be sure to test everything thoroughly for yourself and be vigilant for unexpected behaviour!
 
 1. Tenuous acronym: Orchestrate Sequences. Keep Attribute Record
 2. LabVIEW is a registered trademark of [National Instruments](http://www.ni.com/)
