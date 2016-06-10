@@ -12,6 +12,6 @@
   * [Saving data](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi#saving-data)
 
 * [VARS](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS)
-  *[the principle](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-principle)
-  *[the reality](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-reality)
+  * [the principle](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-principle)
+  * [the reality](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-reality)
  
