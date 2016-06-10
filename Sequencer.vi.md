@@ -6,6 +6,8 @@ The openseq version of sequencer.vi was written to parse configuration files for
 As well as conducting control of hardware, the sequencer is used as a hub for a data acquisition framework based on the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition
 (e.g. from cameras/ oscilloscopes), to organise the recording of data into a structure suitable for batch analysis.
 
+![sequencer](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/sequencer.png)
+
 This version of sequencer.vi has been rewritten for generically conducting experiments/ data acquisition with control over many variables. No hardware drivers are included, however, the VARs and data acquisition system can be rapidly adapted to control/ coordinate fairly complex experiments.
 
 1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
