@@ -1,4 +1,6 @@
-controlling hardware with sequencer.vi
+Controlling hardware with sequencer.vi
+
+***
 
 ## The principle
 The VARs system is used to control hardware with the sequencer.  For every line of a sequence file, sequencer.vi effectively broadcasts the message: 
