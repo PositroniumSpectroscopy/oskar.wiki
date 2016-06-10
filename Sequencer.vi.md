@@ -11,7 +11,7 @@ This version of sequencer.vi has been rewritten for generically conducting exper
 1. Clarke et al. (2006), Rev. Sci. Instrum. 77, 063302
 
 ## Overview
-The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, that their values are recorded as attributes for the SQUID group, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
+The basic premise of sequencer.vi is to read sequence files (see below), which describe how parameters should be changed during a measurement series. The program then ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. The program is effectively the conductor of an experimental measurement and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
 ## Sequence files
 The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
