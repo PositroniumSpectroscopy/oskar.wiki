@@ -47,8 +47,7 @@ The `History` tab contains a list of all sequence file names and the times they
 
 Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of sequencer.vi.  If more than one base is listed the data will be duplicated. 
 
-For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. This HDF5 file (or files) is that which data acquisition programs are directed to for recording data. The path is distributed by sequencer.vi using the global variable H5.  When a run is started it will raise a dialogue that allows the user to record information regarding the
-Author and Description. This information is saved as attributes of the file.
+For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. The path is distributed by sequencer.vi using the global variable H5.  When a run is started it will raise a dialogue that allows the user to record information regarding the _Author_ and _Description_. This information is saved as attributes of the file.
 
 For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The VAR values corresponding to the SQUID are saved as attributes of the group.  
 
