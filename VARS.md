@@ -23,7 +23,7 @@ A similar example called HOLD.vi updates _Set_ when the user presses the button 
 
 Use these examples as a template for making new VAR controls, replacing the code in the centre section with a subVI that can take the VAR value as an input, e.g., to set the current for a power supply.  Use an output of the hardware control subVI to ensure the sequencer does not proceed until the desired hardware change has been completed. Note: any VAR hardware control programs should be added to the oskar project in order to have access to the global variables.
 
-To see the VARs system in action try and run `/Examples/example\_seqs.osq` with sequencer.vi - be sure to have the VAR control PAUSE running.
+To see the VARs system in action try and run `/Examples/example_seqs.osq` with sequencer.vi - be sure to have the VAR control PAUSE running.
 
 ### Options
 
