@@ -6,11 +6,9 @@ The basic premise of sequencer.vi is to read sequence files (see below), which d
 The sequencer is also used as a hub for data acquisition using the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition (e.g. from cameras/ oscilloscopes), and to organise the recording of data into a structure suitable for batch analysis.
 
 ## Sequence files
-The sequence file (*.osq) provides a means to script a simple experiment. Every line contains a single
-configuration of the experimental variables that one wishes to set.
+The sequence file (*.osq) provides a means to script a simple experiment, and contains all of the configurations of the experimental variables that should be set.
 
-The osq files are stored as xml and contain an array called SEQs. Each of the 
-elements of this array are called `lines`, and these are simply clusters with only two fields,
+The osq files are stored as xml and contain an array called SEQs. Each of the elements of this array are called `lines`, and these are simply clusters with only two fields,
 * `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer.vi as it is being run.  The comment can be modified during the actual experiment to add information to the attribute record (e.g., "ignore this point - laser was blocked"). 
 * `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
