@@ -10,10 +10,10 @@ More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
 
 |Name | Value  |
 |-----|--------|
-|VAR1 | value_1|
-|VAR2 | value_2|
+|VAR1 | value1|
+|VAR2 | value2|
 |⁞    |⁞       |
-|VARn | value_n|
+|VARn | valuen|
 
 This is read by sequencer.vi and for each row two Boolean columns are added: _Received_ and _Set_ (both initially False), as well as the string _Option_ (see below).  This new array is passed to a global variable and can be viewed on the tab `Vars` in sequencer.vi.  For each row the sequencer waits for _Received_ to become True, then proceeds to the next row. After all VARs have been received the sequencer waits for all _Set_ values to be True (i.e., for every row of the array/ each requested VAR), before continuing to the acquisition stage.
 
