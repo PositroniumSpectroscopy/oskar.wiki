@@ -12,4 +12,9 @@
 * [VARS](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS)
   * [The principle](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-principle)
   * [The reality](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS#the-reality)
- 
+* [Writing Sequences](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences)
+  *[Editor](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#editorvi)
+  *[Modder](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#moddervi)
+  *[Inject, Append and Combine](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#injectvi-appendvi-and-combinevi)
+  *[Filter](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#filtervi)
+  *[Inspect](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#inspect)
