@@ -44,3 +44,5 @@ For each line of the sequence a group will be created in the HDF5 file, identifi
 Measurements made during the SQUID acquisition period are saved inside of the SQUID group.  Attributes can also be written to these datasets, e.g., to record camera settings.
 
 To prevent read/ write conflicts data acquisition programs should acquire the semaphore `hdf5` before opening the H5 file.  If you want to open and view the acquired data (e.g., using [HDFView](https://www.hdfgroup.org/products/java/hdfview/) without aborting a run, use `PAUSE` located on the VARs tab.  This will halt the run after setting the VARs but before starting the next acquisition period.  No data is written to the file whilst `PAUSE` is pressed, therefore it should be safe to open the data file.
+
+See the [data acquisition](https://github.com/PositroniumSpectroscopy/oskar/wiki/Data-Acquisition) section for suggestions for recording data.
