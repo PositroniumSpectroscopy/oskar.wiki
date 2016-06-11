@@ -2,26 +2,29 @@ Integrating data acquisition with the sequencer.
 
 ***
 
-The process of marrying experimental control with data acquisition using oskar is very simple.  There are two methods:
+The process of merging experimental control with data acquisition using oskar is very simple.  There are two methods:
 
-1. Add an attribute to the HDF5 group for a given SQUID, which can be used to note simple single-value measurements (e.g., laser power/ lab temperature).
-2. Recording a dataset (e.g., oscilloscope waveforms and camera images).
+1. Add an attribute to the HDF5 group for a given SQUID, which can be used to note single-value measurements (e.g., laser power/ lab temperature).
+2. Record a dataset (e.g., oscilloscope waveforms and camera images).
 
 In both cases semaphores are used to prevent read/ write conflicts of the single HDF5 data file that each run produces.
 
 ### Attributes
-Often measurements from pressure gauges or power supplies are useful for verifying if interesting "signals" are real, or just arise from drifting experimental conditions.  However, lots of precise repeat measurements of the conditions might be overkill and wasteful, and a record of a single value, or the mean value, for each SQUID is often sufficient for monitoring.  If this is the case, such a measurement can be recorded into the attributes (metadata) for a SQUID group using the global variable `Rec`.
+Often measurements from pressure gauges or power supplies are useful for verifying if interesting "signals" are real, or just arise from drifting experimental conditions.  However, lots of precise repeat measurements of the conditions might be overkill, and a record of a single value, or the mean value, for each SQUID is often sufficient for system monitoring.  Such a measurement can be recorded into the attributes (metadata) for a SQUID group using the global variable `Rec`.
 
-`Rec` is a global variant that is wiped at the start of every SQUID.  At the end of a squid any values written to the variant during the acquisition period will be appended to the attributes with the prefix _REC:_.  See the example rec_random.vi, which continuously generates a random number every 5 seconds.  Attributes with the same name are overwritten, thus the last value to be written during a given SQUID will be the one that is ultimately stored. 
+`Rec` is a global variant that is wiped at the start of every SQUID acquisition period.  At the end of the acquisition period any values written to the variant will be appended to the SQUID attributes with the prefix _REC:_.  See the example rec_random.vi, which continuously generates a random number every 5 seconds.  Attributes with the same name are overwritten, thus the last value to be written during a given SQUID will be the one that is ultimately stored. 
 
 Arbitrarily many measurements can be added to the SQUID group's attributes in this way, so long as each has an unique name.
 
-This feature can also be used as a sanity check for VAR settings.  For example, a piece of hardware that you control using a VAR may also have read functionality.  By reading back the same setting controlled by the VAR and then storing it as a REC attribute you have a way to check that the hardware is actually listening to you!  Note - the REC will have to be written during the acquisition period (not immediately after setting, as might be convenient).  This can be done using a separate while loop in the VAR control, that writes to the REC variant every N seconds, where N is less than the acquisition period.
+VAR settings are already recorded to a SQUID's attribute record, however, REC can be used to ensure values were successfully set.  For example, a piece of hardware that you control using a VAR will probably also have read functionality.  By reading back the same setting controlled by the VAR and then storing it as a REC attribute you have a way to check that the hardware is actually listening to your requests.  
+
+(This functionality _can_ be built into a VAR control, but it's slightly awkward.  It's logical to read from the hardware shortly after writing to it, however, because the REC variant is wiped at the start of the acquisition period (after the VARS have been set), this is too early to add the attribute to the REC variant.   The solution is to read the value after writing to it, then to store it in an indicator.  A local variable in a separate while loop can then be used to write the indicator's value to the REC variant every N seconds, where N is less than the acquisition period.)
 
 ### Datasets
 Most scientific data will take some form of regularly sized array, such as oscilloscope waveforms, camera images, etc.  
 
-For each SQUID there might be many repeat measurements from the same device. In general, to record such data a VI is needed to continuously acquire data, then by reading the following global variables:
+For each SQUID there might be many repeat measurements from the same device. In general, to record such data a program is needed to continuously acquire data, then by reading the following global variables:
+
 * _Save_ (Boolean. Is save selected in Sequencer.vi?)
 * _Acquire_ (Boolean. Is the Sequencer.vi state currently `acquiring data' (not, e.g., setting VARs)?
 * _H5_ (array of paths to hdf5 file(s)
@@ -29,9 +32,9 @@ For each SQUID there might be many repeat measurements from the same device. In 
 
 it's relatively easy to coordinate the saving of data in accordance with the state of the sequencer.
 
-For instance, to record data during the acquisition periods of a running SEQ, place an appropriately configured h5_[name].vi subVI in a case structure controlled by _Save_ AND _Running_ within the data-acquisition VI.
+For instance, in the data acquisition program place an appropriate h5_[name].vi subVI inside of a case structure controlled by _Save_ AND _Running_.  Pass the global variables H5 and SQUID to the subVI to indicate which file and group to write the data to.
 
-See h5_scope.vi.  This VI packages the relevant metadata (channel gain, time-base, etc.) into variant attributes and passes both this and the actual data to H5_1D_SGL.vi, which then writes the data to the H5 file in a dataset called OSC\_\# (\# is replaced by the channel number), inside of the SQUID subgroup.  Something equivalent to ``h5_scope.vi" could be made for each data-acquisition device, written to appropriately package the meta-data attributes.
+See h5_scope.vi.  This also packages the relevant metadata (channel gain, time-base, etc.) into variant attributes and passes both this and the actual data to H5_1D_SGL.vi, which then writes the data to the H5 file in a dataset called OSC\_\# (\# is replaced by the channel number), inside of the SQUID subgroup.  Something equivalent to ``h5_scope.vi" could be made for each data-acquisition device, written to appropriately package the meta-data attributes.
 
 LabVIEW semaphores are used to prevent more than one vi writing to the hdf5 file at the same time.  The fake_scope.vi illustrates how this is all achieved.  fake_camera.vi is an even simpler example that just uses the generic h5_2D_stacking.vi to save directly.
 
@@ -41,7 +44,7 @@ The format for saving data depends on its shape (e.g., 1D array, 2D image) and d
 
 The example h5_stats.vi demonstrates how cluster data can be written to a dataset.  This might be used when, rather than a time series, a range of values (possibly of differing dtypes) are recorded at once.  This DataFrame structure is useful if analysis is performed in LabVIEW to determine, e.g., trigger events (time, amplitude, width), or statistical features (mean, max, min, range, FWHM).
 
-Because VAR conditions are stored in each SQUID's attributes, and as data relating to a SQUID is stored within its subgroup, it's trivial to map data to the relevant VAR conditions. This assumes of course that data is recorded correctly, however, the individual data acquisition vi's are responsible for ensuring this (not the sequencer) and it's very possible to get wrong.
+Because VAR conditions are stored in each SQUID's attributes, and as data relating to a SQUID is stored within its subgroup, it's trivial to map data to the relevant VAR conditions. This assumes that data is recorded correctly, however, the individual data acquisition vi's are responsible for ensuring this (not the sequencer) and it's possible to get wrong.
 
 ***
 
