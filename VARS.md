@@ -21,7 +21,7 @@ Separate programs with control over the hardware corresponding to each VAR must 
 
 A similar example called HOLD.vi updates _Set_ when the user presses the button on its front panel (the VARs value is irrelevant).  This example can be used to record a measurement that requires manual input (e.g., movement of a manipulator) and the VAR value can be used as a note (e.g., of the position it should have been moved to).
 
-Use these examples as a template for making new VAR controls, replacing the code in the centre section with a subVI that can take the VAR value as an input, e.g., to set the current for a power supply.  Use an output of the hardware control subVI to ensure the sequencer does not proceed until the desired hardware change has been completed. Note: any VAR hardware control programs should be added to the oskar project in order to have access to the global variables.
+Use these examples as a template for making new VAR controls, replacing the code in the centre section with a subVI that can take the VAR value as an input.  Use an output of the hardware control subVI to ensure the sequencer does not proceed until the desired hardware change has been completed. Note: any VAR hardware control programs should be added to the oskar project in order to have access to the global variables.
 
 To see the VARs system in action try and run `/Examples/example_seqs.osq` with sequencer.vi - be sure to have the VAR control PAUSE running.
 
@@ -38,7 +38,7 @@ The vi would first set channel A to 5 V then channel B to 10 V.
 
 This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR_1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR_update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
 
-To see how options can be used with VARs try `/Examples/example\_chan.osq` with CHANNEL.vi. When testing VARs you may avoid saving by disabling the _Save_ option on the sequencer.vi front panel.
+To see how options can be used with VARs try `/Examples/example_chan.osq` with CHANNEL.vi. When testing VARs you may avoid saving data by disabling the _Save_ option on the sequencer.vi front panel.
 
 ## The reality
 
