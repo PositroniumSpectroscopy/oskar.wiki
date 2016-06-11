@@ -2,7 +2,7 @@ Building sequence files to perform experiments.
 ***
 
 ## Editor.vi
-**advanced sequence writing**
+**simple sequence writing**
 
 The editor provides an easy way to read/ write xml files containing sequences (.osq).  Each sequence contains an array, every element of which is a cluster that, in the simplest case, contains a comment field and the VAR_array, e.g.
 
@@ -22,7 +22,7 @@ _Comment:_
 To execute this sequence line would require 3 VAR vi's to be running and listening for VAR1, VAR2, and VAR3.  The VAR3 vi would have to be able to interpret the options OPT1 and OPT2.  Every element of the seq must be written by hand, therefore Editor.vi is only really useful for writing very simple seqs, or for editing/ viewing existing .osq files.
 
 ## Modder.vi
-**automatic sequence writing**
+**advanced sequence writing**
 
 Modder.vi is designed to write a series of instructions for the sequencer, based on all possible permutations of _n_ different variables each with _m_ different values.  The program works by performing a string replace on place-holder `TAGs` written into a template sequence, with values from each row of the permutations array.  
 
