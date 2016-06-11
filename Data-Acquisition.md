@@ -2,7 +2,7 @@ Integrating data acquisition with the sequencer.
 
 ***
 
-The process of marrying experimental control with data acquisition is very simple.  There are two methods:
+The process of marrying experimental control with data acquisition using oskar is very simple.  There are two methods:
 
 1. Add an attribute to the HDF5 group for a given SQUID, which can be used to note simple single-value measurements (e.g., laser power/ lab temperature).
 2. Recording a dataset (e.g., oscilloscope waveforms and camera images).
