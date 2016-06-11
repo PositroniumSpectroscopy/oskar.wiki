@@ -19,6 +19,8 @@ Modder.vi is used to write sequence files that can be read by Sequencer.vi. Toge
 
 Though I've found oskar is very reliable and easy to use (once you know the basics), be sure to test everything thoroughly for yourself and be vigilant for unexpected behavior!
 
+***
+
 1. Tenuous acronym: Orchestrate Sequences. Keep Attribute Record.
 2. LabVIEW is a registered trademark of [National Instruments](http://www.ni.com/).
 3. HDF (Hierarchical Data Format) is a trademark of the [HDF group](http://www.hdfgroup.org/).
