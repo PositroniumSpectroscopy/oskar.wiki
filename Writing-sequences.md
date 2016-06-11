@@ -50,9 +50,8 @@ For the example above, `Make` will replace the value for BETA with double that a
 Once a satisfactory output sequence has been made, it can be saved to a sequence file that can be read by the sequencer.  
 
 **warning**
-Avoid very short TAGs  (e.g. `x') as these are unlikely to be unique within the template XML.
-	
-A simple system that modifies the name of the VAR it will be used with can be helpful, e.g.
+
+Avoid very short TAGs  (e.g. `x') as these are unlikely to be unique within the template XML. A simple system that modifies the name of the VAR it will be used with can be helpful, e.g.
 
 |Name      | Value         |
 |----------|---------------|
@@ -64,7 +63,7 @@ A simple system that modifies the name of the VAR it will be used with can be he
 
 Modder.vi offers a very powerful way to build sequences but it is only capable of producing rectangular permutations of the TAGs given it.  Sometimes it is convenient to make an occasional measurement with a certain set of values, e.g., to periodically measure a background during a scan.  This cannot be done with Modder.vi directly, however, Inject.vi can be used instead to add lines to .osq files at specified positions.
 
-Load a sequence by pressing the file button on the `Open` path control.  This will populate the SEQs array.  Next, write the line you want to inject into this array in the Injection field, and fill in the Positions array with the indexes for where you wish the lines to go.  Now press `Inject`. Scroll through `SEQs' to check it worked.  `Save` as a new .osq file (or overwrite the original).
+Load a sequence by pressing the file button on the `Open` path control.  This will populate the SEQs array.  Next, write the line you want to inject into this array in the Injection field, and fill in the Positions array with the indexes for where you wish the lines to go.  Now press `Inject`. Scroll through SEQs to check it worked.  `Save` as a new .osq file (or overwrite the original).
 
 To concatenate one sequence onto the back of another use Append.vi, which is operated in a similar manner to Inject.vi.  Use `Open` to load files into the left-hand SEQ. Pressing `Append' copies the lines in the left-side SEQs to the right, or appends them to those already there.  Repeat as many times as needed to build your sequence. 
 
