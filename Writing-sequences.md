@@ -38,7 +38,7 @@ For example, set _f(x)_ to x+1; _Steps_ to 3; change the _Format string_ to inte
 
 The power of Modder.vi is evident when using more than one TAG.  To see this, create another TAG and watch how the permutations table populates.  `Reorder` lets you randomly order the individual arrays used to make the permutations, or alternatively the final permutation array.  This can be useful to scramble any effect of drift with your experiment, which might be misleading if the variables follow a linear series.  Keep track of how many permutations exist using the _sizes_ indicator; be aware this will increase very quickly as new TAGs are created!
 
-It is not necessary to have a TAG for every VAR as you can write other VARs into the template sequence with their values set to constants.  Also, TAGS can be shared between any number of VARs, and can appear as a function if encased between `$math' and `$'. e.g.
+It is not necessary to have a TAG for every VAR as you can write other VARs into the template sequence with their values set to constants.  Also, TAGS can be shared between any number of VARs, and can appear as a function if encased between $math and $. e.g.
 
 |Name      | Value         |
 |----------|---------------|
