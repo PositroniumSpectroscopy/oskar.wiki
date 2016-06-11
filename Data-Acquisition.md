@@ -35,7 +35,7 @@ See h5_scope.vi.  This VI packages the relevant metadata (channel gain, time-bas
 
 LabVIEW semaphores are used to prevent more than one vi writing to the hdf5 file at the same time.  The fake_scope.vi illustrates how this is all achieved.  fake_camera.vi is an even simpler example that just uses the generic h5_2D_stacking.vi to save directly.
 
-![DAQ](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/DAQ.png)
+![DAQ](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/DAQ.png)
 
 The format for saving data depends on its shape (e.g., 1D array, 2D image) and data type (SGL, DBL, LONG, etc.).  Examples for 1D_SGl, 1D_DBL, 2D_I32, can be found in the ./tools/hdf5 folder.  These vi's expect repeat measurements to be made within a SQUID, for instance, when 1D_SGL is asked to write data to an existing dataset, it will be appended as a new row.  
 
