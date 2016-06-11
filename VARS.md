@@ -25,21 +25,6 @@ Use these examples as a template for making new VAR controls, replacing the code
 
 To see the VARs system in action try and run `/Examples/example_seqs.osq` with sequencer.vi - be sure to have the VAR control PAUSE running.
 
-### Options
-
-Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with an underscore, e.g., VAR_OPTION (for this reason, only use underscores in VAR names when specifying options).  The sequencer splits the name at the underscore and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
-
-|Name  | Value  |
-|------|--------|
-|VOL_A | 5      |
-|VOL_B | 10     |
-
-The vi would first set channel A to 5 V then channel B to 10 V.  
-
-This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR_1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR_update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
-
-To see how options can be used with VARs try `/Examples/example_chan.osq` with CHANNEL.vi. When testing VARs you may avoid saving data by disabling the _Save_ option on the sequencer.vi front panel.
-
 ## The reality
 
 It's important to understand the technical details for how VARs are actually made in order to do something useful with them.  Open the template `PAUSE' and navigate to the block diagram.  There are 5 main sections to this code - namely:
@@ -55,3 +40,18 @@ You can make a copy of PAUSE to use as a template, change the value of VAR (i.e.
 Note, it is a good idea to write suitable limits for the values that can be passed to the hardware vi, just in case a bug causes a value meant for a wildly different piece of hardware to be passed, or if the sequence file was simply made with a silly value.
 
 ![VAR block](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/var_block.png)
+
+## Options
+
+Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with an underscore, e.g., VAR_OPTION (for this reason, only use underscores in VAR names when specifying options).  The sequencer splits the name at the underscore and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
+
+|Name  | Value  |
+|------|--------|
+|VOL_A | 5      |
+|VOL_B | 10     |
+
+The vi would first set channel A to 5 V then channel B to 10 V.  
+
+This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR_1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR_update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
+
+To see how options can be used with VARs try `/Examples/example_chan.osq` with CHANNEL.vi. When testing VARs you may avoid saving data by disabling the _Save_ option on the sequencer.vi front panel.
