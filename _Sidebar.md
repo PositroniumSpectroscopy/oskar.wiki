@@ -17,4 +17,4 @@
   * [Modder](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#moddervi)
   * [Inject, Append and Combine](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#injectvi-appendvi-and-combinevi)
   * [Filter](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#filtervi)
-  * [Inspect](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#inspectvi)
+  * [Review](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#reviewvi)
