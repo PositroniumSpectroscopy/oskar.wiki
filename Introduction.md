@@ -15,7 +15,7 @@ The code was written by Adam Deller at University College London for experiments
 
 To make use of oskar some experience writing in G (LabVIEW code) is essential. The project is useless without control hardware and data acquisition devices, but no drivers have been included. Hardware drivers will need to be built into [VAR](https://github.com/PositroniumSpectroscopy/oskar/wiki/VARS) controls that can accessed by oskar, however, this is fairly simple and examples are included.
 
-Modder.vi is used to write sequence files that can be read by Sequencer.vi. Together these programs make it trivial to run experiments that cover large parameter spaces systematically and flexibly.  What's happening behind the scenes (i.e., on the block diagrams) is not particularly sophisticated,  nonetheless, you will need a decent grasp of LabVIEW to be able to inspect the code and to modify it to suit your needs.
+[Modder.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#moddervi) is used to write sequence files that can be read by [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi). Together these programs make it trivial to run experiments that cover large parameter spaces systematically and flexibly.  What's happening behind the scenes (i.e., on the block diagrams) is not particularly sophisticated,  nonetheless, you will need a decent grasp of LabVIEW to be able to inspect the code and to modify it to suit your needs.
 
 Though I've found oskar is very reliable and easy to use (once you know the basics), be sure to test everything thoroughly for yourself and be vigilant for unexpected behavior!
 
