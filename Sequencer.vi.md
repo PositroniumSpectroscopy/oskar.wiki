@@ -31,7 +31,7 @@ If `SEQ File (*.osq)` is empty, the sequencer will not attempt to set any VARs b
 
 The `History` tab contains a list of all sequence file names and the times they were run. You can cycle `SEQ File (*.osq)` over previously ran files by hovering over it and scrolling your mouse wheel (press Refresh to reload the sequence).
 
-![sequencer](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/sequencer.png)
+![sequencer](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/sequencer.png)
 
 ## Saving data
 
