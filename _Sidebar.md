@@ -20,5 +20,5 @@
   * [Filter](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#filtervi)
   * [Review](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#reviewvi)
 * [Data acquisition](https://github.com/PositroniumSpectroscopy/oskar/wiki/Data-Acquisition)
-  *
-  *
+  * [Attributes](https://github.com/PositroniumSpectroscopy/oskar/wiki/Data-Acquisition#attributes)
+  * [Datasets](https://github.com/PositroniumSpectroscopy/oskar/wiki/Data-Acquisition#datasets)
