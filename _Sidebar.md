@@ -19,6 +19,6 @@
   * [Inject, Append and Combine](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#injectvi-appendvi-and-combinevi)
   * [Filter](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#filtervi)
   * [Review](https://github.com/PositroniumSpectroscopy/oskar/wiki/Writing-sequences#reviewvi)
-* [Data acquisition](https://github.com/PositroniumSpectroscopy/oskar/wiki/_new)
+* [Data acquisition](https://github.com/PositroniumSpectroscopy/oskar/wiki/Data-Acquisition)
   *
   *
