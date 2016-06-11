@@ -39,7 +39,7 @@ You can make a copy of PAUSE to use as a template, change the value of VAR (i.e.
 
 Note, it is a good idea to write suitable limits for the values that can be passed to the hardware vi, just in case a bug causes a value meant for a wildly different piece of hardware to be passed, or if the sequence file was simply made with a silly value.
 
-![VAR block](https://github.com/PositroniumSpectroscopy/oskar/blob/master/Docs/images/var_block.png)
+![VAR block](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/var_block.png)
 
 ## Options
 
