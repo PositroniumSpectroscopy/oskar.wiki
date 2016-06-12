@@ -3,7 +3,6 @@
 **Docs**
 
 * [Introduction](https://github.com/PositroniumSpectroscopy/oskar/wiki/Introduction)
-* [Installation](https://github.com/PositroniumSpectroscopy/oskar/wiki/Installation)
 * [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi)
   * [Overview](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi#overview)
   * [Sequence files](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi#sequence-files)
