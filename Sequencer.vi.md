@@ -5,9 +5,9 @@ A tool for conducting experimental series.
 ## Overview
 The basic premise of Sequencer.vi is to read sequence files (see below), which describe how experimental parameters should be changed during a measurement. The program ensures that the requested conditions (VARS) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. It is effectively the conductor of the experiment and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
 
-The sequencer is also used as a hub for data acquisition using the HDF5 format. Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition (e.g. from cameras/ oscilloscopes), and to organise the recording of data into a structure suitable for batch analysis.
+Unique run IDs (RID) and sequence IDs (SQUID) are used to coordinate programs written for data acquisition (e.g. from cameras/ oscilloscopes).
 
-## Sequence files
+## Sequence files
 The sequence file (*.osq) provides a means to script a simple experiment, and contains all of the configurations of the experimental variables that should be set.
 
 The osq files are stored as xml and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are simply clusters with only two fields,
