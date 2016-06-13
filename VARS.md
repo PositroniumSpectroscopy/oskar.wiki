@@ -3,7 +3,7 @@ Controlling hardware with sequencer.vi
 ***
 
 ## The principle
-The VARs system is used to control hardware with the sequencer.  For every line of a sequence file, sequencer.vi effectively broadcasts the message: 
+The VARs system is used to control hardware with the sequencer.  For every line of a sequence file, [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) broadcasts the message: 
 > I don't care who you are or how you do it but I need each VAR from this list set to these values. Please let me know when it's done!
 
 More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
@@ -15,9 +15,9 @@ More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
 |⁞    |⁞       |
 |VARn | valuen|
 
-This is read by sequencer.vi and for each row two Boolean columns are added: _Received_ and _Set_ (both initially False), as well as the string _Option_ (see below).  This new array is passed to a global variable and can be viewed on the tab `Vars` in sequencer.vi.  For each row the sequencer waits for _Received_ to become True, then proceeds to the next row. After all VARs have been received the sequencer waits for all _Set_ values to be True (i.e., for every row of the array/ each requested VAR), before continuing to the acquisition stage.
+This is read by [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) and for each row two Boolean columns are added: _Received_ and _Set_ (both initially False), as well as the string _Option_ (see below).  This new array is passed to a global variable and can be viewed on the tab `Vars` in sequencer.vi.  For each row the sequencer waits for _Received_ to become True, then proceeds to the next row. After all VARS have been received the sequencer waits for all _Set_ values to be True (i.e., for every row of the array/ each requested VAR), before continuing to the acquisition stage.
 
-Separate programs with control over the hardware corresponding to each VAR must be written that can "listen" for requests from the sequencer.  The simple example of PAUSE.vi can be found in the VARs folder.  This vi listens for a VAR called PAUSE. Upon receiving the VAR from the sequencer it sets _Received_ to True, then feeds the VAR value into a wait function (in ms). After waiting for the requested amount of time it updates _Set_ to True.  In the real world, _Set_ would be changed to True after, e.g., the voltage had been changed, or the laser adjusted, etc.
+Separate programs with control over the hardware corresponding to each VAR must be written that can "listen" for requests from the sequencer.  The simple example of PAUSE.vi can be found in the VARS folder.  This vi listens for a VAR called PAUSE. Upon receiving the VAR from the sequencer it sets _Received_ to True, then feeds the VAR value into a wait function (in ms). After waiting for the requested amount of time it updates _Set_ to True.  In the real world, _Set_ would be changed to True after, e.g., the voltage had been changed, or the laser adjusted, etc.
 
 A similar example called HOLD.vi updates _Set_ when the user presses the button on its front panel (the VARs value is irrelevant).  This example can be used to record a measurement that requires manual input (e.g., movement of a manipulator) and the VAR value can be used as a note (e.g., of the position it should have been moved to).
 
@@ -43,7 +43,7 @@ Note, it is a good idea to write suitable limits for the values that can be pass
 
 ## Options
 
-Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with an underscore, e.g., VAR_OPTION (for this reason, only use underscores in VAR names when specifying options).  The sequencer splits the name at the underscore and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
+Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with an underscore, e.g., VAR_OPTION (for this reason, only use underscores in VAR names when specifying options).  [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) splits the name at the underscore and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
 
 |Name  | Value  |
 |------|--------|
@@ -54,4 +54,4 @@ The vi would first set channel A to 5 V then channel B to 10 V.
 
 This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR_1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR_update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
 
-To see how options can be used with VARs try `/Examples/example_chan.osq` with CHANNEL.vi. When testing VARs you may avoid saving data by disabling the _Save_ option on the sequencer.vi front panel.
+To see how options can be used with VARS try `/Examples/example_chan.osq` with CHANNEL.vi. When testing you may avoid saving data by disabling the _Save_ option on the [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) front panel.
