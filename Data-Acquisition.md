@@ -56,7 +56,8 @@ This can be done quite easily. For instance, by checking the SQUID global variab
 
 ### Viewing data
 
-A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) `[Base(s)]/[YYYY]/[MM]/[DD]/[RID]/'.  
+A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) `[Base(s)]/[YYYY]/[MM]/[DD]/[RID]/'. 
+
 Opening this file using [HDFView](https://www.hdfgroup.org/products/java/hdfview) will reveal a structure akin to:
 
 ![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/HDFView.png)
