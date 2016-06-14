@@ -24,7 +24,9 @@ To execute this sequence line would require 3 VAR vi's to be running and listeni
 ## Modder.vi
 **advanced sequence writing**
 
-Modder.vi is designed to write a series of instructions for the sequencer, based on all possible permutations of _n_ different variables each with _m_ different values.  The program works by performing a string replace on place-holder `TAGs` written into a template sequence, with values from each row of the permutations array.  
+Modder.vi is designed to write a series of instructions for the sequencer, based on all possible permutations of _n_ different variables each with _m_ different values.  The program works by performing a string replace on place-holder `TAGs` written into a template sequence, with values from each row of the permutations array.
+
+![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/modder_1.png)
 
 To write a sequence, first create a template on the _Sequence_ tab.  The first column should contain the actual names of any VARs which are to be distributed by the sequencer, and the second column should contain the temporary TAG(s) or constant values.  The TAG can be any string, so long as it is unique within the XML version of the template sequence.  For example, run Modder.vi and create the template SEQ:
 
@@ -37,6 +39,8 @@ Now navigate to the _Permutations_ tab.  Fill in a line of the _Build Arrays_ li
 For example, set _f(x)_ to x+1; _Steps_ to 3; change the _Format string_ to integer (%d), then press `Build Array`.  Notice that the _Permutations_ table now contains 1, 2 and 3 in the first column.  Even if you automatically populate the _Values_ array, you can manually add/ remove/ randomize elements afterwards. Press `Make`.  This will fill the _Output Seqs_ array on the _Sequence_ tab, with each element having the template TAG replaced by a value from the permutations array.
 
 The power of Modder.vi is evident when using more than one TAG.  To see this, create another TAG and watch how the permutations table populates.  `Reorder` lets you randomly order the individual arrays used to make the permutations, or alternatively the final permutation array.  This can be useful to scramble any effect of drift with your experiment, which might be misleading if the variables follow a linear series.  Keep track of how many permutations exist using the _sizes_ indicator; be aware this will increase very quickly as new TAGs are created!
+
+![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/modder_2.png)
 
 It is not necessary to have a TAG for every VAR as you can write other VARs into the template sequence with their values set to constants.  Also, TAGS can be shared between any number of VARs, and can appear as a function if encased between $math and $. e.g.
 
