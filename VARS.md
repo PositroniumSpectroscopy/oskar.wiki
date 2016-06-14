@@ -17,6 +17,8 @@ More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
 
 This is read by [Sequencer.vi](https://github.com/PositroniumSpectroscopy/oskar/wiki/Sequencer.vi) and for each row two Boolean columns are added: _Received_ and _Set_ (both initially False), as well as the string _Option_ (see below).  This new array is passed to a global variable and can be viewed on the tab `Vars` in sequencer.vi.  For each row the sequencer waits for _Received_ to become True, then proceeds to the next row. After all VARS have been received the sequencer waits for all _Set_ values to be True (i.e., for every row of the array/ each requested VAR), before continuing to the acquisition stage.
 
+![VAR block](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/vars.png)
+
 Separate programs with control over the hardware corresponding to each VAR must be written that can "listen" for requests from the sequencer.  The simple example of PAUSE.vi can be found in the VARS folder.  This vi listens for a VAR called PAUSE. Upon receiving the VAR from the sequencer it sets _Received_ to True, then feeds the VAR value into a wait function (in ms). After waiting for the requested amount of time it updates _Set_ to True.  In the real world, _Set_ would be changed to True after, e.g., the voltage had been changed, or the laser adjusted, etc.
 
 A similar example called HOLD.vi updates _Set_ when the user presses the button on its front panel (the VARs value is irrelevant).  This example can be used to record a measurement that requires manual input (e.g., movement of a manipulator) and the VAR value can be used as a note (e.g., of the position it should have been moved to).
