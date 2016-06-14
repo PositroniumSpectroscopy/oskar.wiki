@@ -50,4 +50,19 @@ Because VAR conditions are stored in each SQUID's attributes, and as data relati
 
 **Warning** - oskar is designed for experiments where many (>10) repeat measurements are recorded at a rate of 10 Hz to 0.3 Hz, then an experimental parameter is varied and more measurements are similarly made.  For lower acquisition rates (e.g., long camera exposure times) you must ensure that data taken near the boundary of two SQUIDS is mapped to the correct one, or safely ignored if it's ambiguous.  
 
-This can be done quite easily. For instance, by checking the SQUID global variable has the same value both at the start of an exposure and at the end.  Alternatively, the global variable EOS (end-of-squid) can be used to synchronise the sequencer to some form of data acquisition or hardware trigger.  See `Tools/skip_squid.vi'.  By using EOS with the acquisition time set to be unattainably long, a data acquisition device can effectively control how long the sequencer acquires data for (e.g., until 10 waveforms have been recorded).
+This can be done quite easily. For instance, by checking the SQUID global variable has the same value both at the start of an exposure and at the end.  Alternatively, the global variable EOS (end-of-squid) can be used to synchronise the sequencer to some a data acquisition or hardware trigger.  See `Tools/skip_squid.vi'.  By using EOS with the acquisition time set to be unattainably long, a data acquisition device can effectively control how long the sequencer acquires data for (e.g., until 10 waveforms have been recorded).
+
+***
+
+### Viewing data
+
+A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) `[Base(s)]/[YYYY]/[MM]/[DD]/[RID]/'.  
+Opening this file using [HDFView](https://www.hdfgroup.org/products/java/hdfview) will reveal a structure akin to:
+
+![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/HDFView.png)
+
+The top level group is the RUN and has attributes, RID, SEQ FILE, AUTHOR, and DESCRIPTION.  Each group within the RUN represents a SQUID value. This has attributes DATETIME, START, END, ACQUIRE, and all appropriate VAR settings in the form, VAR:NAME = VALUE.  REC data is similarly recorded. Each SQUID group contains all of the datasets that are associated with it (IMG, OSC_0, OSC_1, and STAT_0 in the example above), which could represent repeat measurements of 1D/ 2D data from oscilloscope channels or a camera.  Datasets can have their own attributes, which can be used to record, e.g., exposure time, amplifier gain, etc.  HDFView has basic plotting and imaging features built in.
+
+Note: the SQUID group names are strings. This is important if you wish to access a given group using, e.g., [h5py](http://www.h5py.org/).
+
+The structured format of HDF5 makes batch analysis very simple.  The ability to attach metadata makes it easy to associate measurements with experimental conditions and instrument settings.  As HDF5 stores data in binary it's an efficient use of HDD space, and it can be read quickly for analysis too.  It's also possible to compress data within an hdf5 file, although that has not been implemented here.  See the [h5labview](http://h5labview.sourceforge.net/) docs for more info.
