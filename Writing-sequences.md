@@ -53,14 +53,15 @@ For the example above, `Make` will replace the value for BETA with double that a
 
 Once a satisfactory output sequence has been made, it can be saved to a sequence file that can be read by the sequencer.  
 
-**warning**
+***
 
-Avoid very short TAGs  (e.g. `x') as these are unlikely to be unique within the template XML. A simple system that modifies the name of the VAR it will be used with can be helpful, e.g.
+**Warning** - avoid very short TAGs  (e.g. `x') as these are unlikely to be unique within the template XML. A simple system that modifies the name of the VAR it will be used with can be helpful, e.g.
 
 |Name      | Value         |
 |----------|---------------|
 |HV        | XHV           |
 	
+***
 
 ## Inject.vi, Append.vi, and Combine.vi
 **Adding lines to sequences**
@@ -86,3 +87,5 @@ For instance, if you want to vary the bias applied to two electrodes (E1, E2) yo
 Review.vi allows you to plot the values of VARs saved in a sequence file. It shows the parameter space that your sequence will cover during a measurement.
 
 Load a file and select the name of the VAR that you wish to study.  This will plot the VAR's values within the sequence line-by-line, but also ordered.  The program will also display the max and min values, the number of unique values, and the average interval.
+
+![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/review.png)
