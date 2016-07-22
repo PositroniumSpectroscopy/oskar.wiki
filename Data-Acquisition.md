@@ -40,7 +40,7 @@ LabVIEW semaphores are used to prevent more than one vi writing to the hdf5 file
 
 ![DAQ](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/DAQ.png)
 
-The format for saving data depends on its shape (e.g., 1D array, 2D image) and data type (SGL, DBL, LONG, etc.).  Examples for 1D_SGl, 1D_DBL, 2D_I32, can be found in the ./tools/hdf5 folder.  These vi's expect repeat measurements to be made within a SQUID, for instance, when 1D_SGL is asked to write data to an existing dataset, it will be appended as a new row.  
+The format for saving data depends on its shape (e.g., 1D array, 2D image) and data type (SGL, DBL, LONG, etc.).  Examples for 1D_SGl, 1D_DBL, 2D_I32, can be found in the ./tools/hdf5 folder.  These vi's expect repeat measurements to be made within a SQUID. For instance, when 1D_SGL.vi is asked to write data to an existing dataset, it will be appended as a new row.  
 
 The example h5_stats.vi demonstrates how cluster data can be written to a dataset.  This might be used when, rather than a time series, a range of values (possibly of differing dtypes) are recorded at once.  This DataFrame structure is useful if analysis is performed in LabVIEW to determine, e.g., trigger events (time, amplitude, width), or statistical features (mean, max, min, range, FWHM).
 
@@ -50,7 +50,7 @@ Because VAR conditions are stored in each SQUID's attributes, and as data relati
 
 **Warning** - oskar is designed for experiments where many (>10) repeat measurements are recorded at a rate of 10 Hz to 0.3 Hz, then an experimental parameter is varied and more measurements are similarly made.  For lower acquisition rates (e.g., long camera exposure times) you must ensure that data taken near the boundary of two SQUIDS is mapped to the correct one, or safely ignored if it's ambiguous.  
 
-This can be done quite easily. For instance, by checking the SQUID global variable has the same value both at the start of an exposure and at the end.  Alternatively, the global variable EOS (end-of-squid) can be used to synchronise the sequencer to some a data acquisition or hardware trigger.  See `Tools/skip_squid.vi'.  By using EOS with the acquisition time set to be unattainably long, a data acquisition device can effectively control how long the sequencer acquires data for (e.g., until 10 waveforms have been recorded).
+This can be done quite easily. For instance, by checking the SQUID global variable has the same value both at the start of an exposure and at the end.  Alternatively, the global variable EOS (end-of-squid) can be used to synchronise the sequencer to a data acquisition or hardware trigger.  See `Tools/skip_squid.vi'.  By using EOS with the acquisition time set to be unattainably long, a data acquisition device can effectively control how long the sequencer acquires data for (e.g., until 10 waveforms have been recorded).
 
 ***
 
