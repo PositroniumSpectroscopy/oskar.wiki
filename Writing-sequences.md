@@ -4,7 +4,7 @@ Building sequence files to perform experiments.
 ## Editor.vi
 **simple sequence writing**
 
-The editor provides an easy way to read/ write xml files containing sequences (.osq).  Each sequence contains an array, every element of which is a cluster that, in the simplest case, contains a comment field and the VAR_array, e.g.
+The editor provides an easy way to read/ write XML files containing sequences (.osq).  Each sequence contains an array, every element of which is a cluster that, in the simplest case, contains a comment field and the VAR_array, e.g.
 
 _VAR array:_
 
@@ -34,9 +34,9 @@ To write a sequence, first create a template on the _Sequence_ tab.  The first c
 |----------|--------|
 |FOO       | bar    |
 
-Now navigate to the _Permutations_ tab.  Fill in a line of the _Build Arrays_ list, setting the field TAG to: _bar_.  All values you wish to replace _bar_ in the template can be manually entered into the _Values_ array, or alternatively you can populate this array automatically using the function _f(x)_.  
+Now navigate to the _Permutations_ tab.  Fill in a line of the _Build Arrays_ list, setting the field TAG to: _bar_.  All values you wish to replace _bar_ in the template can be manually entered into the _Values_ array, or alternatively, you can populate this array automatically using the function _f(x)_.  
 
-For example, set _f(x)_ to x+1; _Steps_ to 3; change the _Format string_ to integer (%d), then press `Build Array`.  Notice that the _Permutations_ table now contains 1, 2 and 3 in the first column.  Even if you automatically populate the _Values_ array, you can manually add/ remove/ randomize elements afterwards. Press `Make`.  This will fill the _Output Seqs_ array on the _Sequence_ tab, with each element having the template TAG replaced by a value from the permutations array.
+For example, set _f(x)_ to x+1; _Steps_ to 3; change the _Format string_ to integer (%d), then press `Build Array`.  Notice that the _Permutations_ table now contains 1, 2 and 3 in the first column.  Even if you automatically populate the _Values_ array, you can manually add/ remove/ randomize elements afterward. Press `Make`.  This will fill the _Output Seqs_ array on the _Sequence_ tab, with each element having the template TAG replaced by a value from the permutations array.
 
 The power of Modder.vi is evident when using more than one TAG.  To see this, create another TAG and watch how the permutations table populates.  `Reorder` lets you randomly order the individual arrays used to make the permutations, or alternatively the final permutation array.  This can be useful to scramble any effect of drift with your experiment, which might be misleading if the variables follow a linear series.  Keep track of how many permutations exist using the _sizes_ indicator; be aware this will increase very quickly as new TAGs are created!
 
@@ -63,16 +63,18 @@ Once a satisfactory output sequence has been made, it can be saved to a sequence
 	
 ***
 
+Nb. Scan.vi is a simplified version of Modder.vi, which works with just a single variable for 1-dimensional scans.
+
 ## Inject.vi, Append.vi, and Combine.vi
 **Adding lines to sequences**
 
 Modder.vi offers a very powerful way to build sequences but it is only capable of producing rectangular permutations of the TAGs given it.  Sometimes it is convenient to make an occasional measurement with a certain set of values, e.g., to periodically measure a background during a scan.  This cannot be done with Modder.vi directly, however, Inject.vi can be used instead to add lines to .osq files at specified positions.
 
-Load a sequence by pressing the file button on the `Open` path control.  This will populate the SEQs array.  Next, write the line you want to inject into this array in the Injection field, and fill in the Positions array with the indexes for where you wish the lines to go.  Now press `Inject`. Scroll through SEQs to check it worked.  `Save` as a new .osq file (or overwrite the original).
+Load a sequence by pressing the file button on the `Open` path control.  This will populate the SEQs array.  Next, write the line you want to inject into this array in the Injection field and fill in the Positions array with the indexes for where you wish the lines to go.  Now press `Inject`. Scroll through SEQs to check it worked.  `Save` as a new .osq file (or overwrite the original).
 
 To concatenate one sequence onto the back of another use Append.vi, which is operated in a similar manner to Inject.vi.  Use `Open` to load files into the left-hand SEQ. Pressing `Append' copies the lines in the left-side SEQs to the right, or appends them to those already there.  Repeat as many times as needed to build your sequence. 
 
-For more advanced options with merging multiple sequences use Combine.vi. This vi takes a list of sequence files and joins together the lines from each, with the option of repeating the individual files within the output sequence.  With shuffle enabled all of the lines are randomised before the output is saved.
+For more advanced options with merging multiple sequences use Combine.vi. This vi takes a list of sequence files and joins together the lines from each, with the option of repeating the individual files within the output sequence.  With shuffle enabled all of the lines are randomized before the output is saved.
 
 ## Filter.vi
 **Removing lines from sequences**
