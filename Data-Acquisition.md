@@ -7,18 +7,18 @@ The process of merging experimental control with data acquisition using oskar is
 1. Add an attribute to the HDF5 group for a given SQUID, which can be used to note single-value measurements (e.g., laser power/ lab temperature).
 2. Record a dataset (e.g., oscilloscope waveforms and camera images).
 
-In both cases semaphores are used to prevent read/ write conflicts of the single HDF5 data file that each run produces.
+In both cases, semaphores are used to prevent read/ write conflicts of the single HDF5 data file that each run produces.
 
 ### Attributes
 Often measurements from pressure gauges or power supplies are useful for verifying if interesting "signals" are real, or just arise from drifting experimental conditions.  However, lots of precise repeat measurements of the conditions might be overkill, and a record of a single value, or the mean value, for each SQUID is often sufficient for system monitoring.  Such a measurement can be recorded into the attributes (metadata) for a SQUID group using the global variable `Rec`.
 
 `Rec` is a global variant that is wiped at the start of every SQUID acquisition period.  At the end of the acquisition period any values written to the variant will be appended to the SQUID attributes with the prefix _REC:_.  See the example rec_random.vi, which continuously generates a random number every 5 seconds.  Attributes with the same name are overwritten, thus the last value to be written during a given SQUID will be the one that is ultimately stored. 
 
-Arbitrarily many measurements can be added to the SQUID group's attributes in this way, so long as each has an unique name.
+Arbitrarily many measurements can be added to the SQUID group's attributes in this way, so long as each has a unique name.
 
 VAR settings are already recorded to a SQUID's attribute record, however, REC can be used to ensure values were successfully set.  For example, a piece of hardware that you control using a VAR will probably also have read functionality.  By reading back the same setting controlled by the VAR and then storing it as a REC attribute you have a way to check that the hardware is actually listening to your requests.  
 
-(This functionality _can_ be built into a VAR control, but it's slightly awkward.  It's logical to read from the hardware shortly after writing to it, however, because the REC variant is wiped at the start of the acquisition period (after the VARS have been set), this is too early to add the attribute to the REC variant.   The solution is to read the value after writing to it, then to store it in an indicator.  A local variable in a separate while loop can then be used to write the indicator's value to the REC variant every N seconds, where N is less than the acquisition period.)
+(This functionality _can_ be built into a VAR control, but it's slightly awkward.  It's logical to read from the hardware shortly after writing to it, however, because the REC variant is wiped at the start of the acquisition period (after the VARS have been set), this is too early to add the attribute to the REC variant.   The solution is to read the value after writing to it, then to store it in an indicator.  A local variable in a separate while loop can then be used to write the indicator's value to the REC variant every N seconds, where N is less than the acquisition period.  In general, it's probably easier to just have an independent REC vi that periodically queries the hardware; just carefull to avoid communication conflicts.)
 
 ### Datasets
 Most scientific data will take some form of regularly sized array, such as oscilloscope waveforms, camera images, etc.  
@@ -66,4 +66,4 @@ The top level group is the RUN and has attributes, RID, SEQ FILE, AUTHOR, and DE
 
 Note: the SQUID group names are strings. This is important if you wish to access a given group using, e.g., [h5py](http://www.h5py.org/).
 
-The structured format of HDF5 makes batch analysis very simple.  The ability to attach metadata makes it easy to associate measurements with experimental conditions and instrument settings.  As HDF5 stores data in binary it's an efficient use of HDD space, and it can be read quickly for analysis too.  It's also possible to compress data within an hdf5 file, although that has not been implemented here.  See the [h5labview](http://h5labview.sourceforge.net/) docs for more info.
+The structured format of HDF5 makes batch analysis very simple.  The ability to attach metadata makes it easy to associate measurements with experimental conditions and instrument settings.  As HDF5 stores data in binary, it's an efficient use of HDD space, and it can be read quickly for analysis too.  It's also possible to compress data within an hdf5 file, although that has not been implemented here.  See the [h5labview](http://h5labview.sourceforge.net/) docs for more info.
