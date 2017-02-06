@@ -4,10 +4,10 @@ This wiki contains guides for installing and using oskar to run experiments with
 
 ## Overview
 
-**RID** - The timestamp (YYYYmmdd_HHMMSS) that identifies execution of a collection of measurements (an experimental run).
-**SQUID** - An iterating number used to identify each measurement within an experimental run.
-**VARS** - The hardware settings that define each measurement, such as laser wavelength = X, applied voltage = Y.
-**HDF5** - Flexible, structured file type designed for high volume and complex data.
+* **RID** - The timestamp (YYYYmmdd_HHMMSS) that identifies execution of a collection of measurements (an experimental run).
+* **SQUID** - An iterating number used to identify each measurement within an experimental run.
+* **VARS** - The hardware settings that define each measurement, such as laser wavelength = X, applied voltage = Y.
+* **HDF5** - Flexible, structured file type designed for high volume and complex data.
 
 When a run is started, _sequencer.vi_ reads an XML file that stipulates each configuration of VARs that will make up the entire experiment. The first set of VAR values are then distributed to the control hardware and measurements are recorded for the specified acquisition time.  Next, another set of VAR values is sent to the control hardware.  The whole process repeats until all measurements have completed.
 
