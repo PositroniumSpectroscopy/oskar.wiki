@@ -11,7 +11,7 @@ This wiki contains guides for installing and using oskar to run experiments with
 
 When a run is started, _sequencer.vi_ reads an XML file that stipulates each configuration of VARs that will make up the entire experiment. The first set of VAR values are then distributed to the control hardware and measurements are recorded for the specified acquisition time.  Next, another set of VAR values is sent to the control hardware.  The whole process repeats until all measurements have completed.
 
-At the start of the run an hdf5 file is created [YYYY]/[mm]/[dd]/[RID]/[RID]_raw.h5. This file is populated with groups that each correspond to one particular configuration of VARS, identified by the SQUID. The VARS are recorded in the group's attributes and datasets acquired during each measurement are saved inside the group folder.
+At the start of the run an HDF5 file is created [YYYY]/[mm]/[dd]/[RID]/[RID]_raw.h5. This file is populated with groups that each correspond to one particular configuration of VARS, identified by the SQUID. The VARS are recorded in the group's attributes and datasets acquired during each measurement are saved inside the HDF5 group folder.
 
 The XML sequence files (*.osq) can be written to systematically cover large parameter spaces using _modder.vi_ or scan.vi.
 
