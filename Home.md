@@ -13,7 +13,7 @@ When a run is started, _sequencer.vi_ reads an XML file that stipulates each con
 
 At the start of the run an HDF5 file is created [YYYY]/[mm]/[dd]/[RID]/[RID]_raw.h5. This file is populated with groups that each correspond to one particular configuration of VARS, identified by the SQUID. The VARS are recorded in the group's attributes and datasets acquired during each measurement are saved inside the HDF5 group folder.
 
-The XML sequence files (*.osq) can be written to systematically cover large parameter spaces using _modder.vi_ or scan.vi.
+The XML sequence files (*.osq) can be written to systematically cover large parameter spaces using _modder.vi_ or _scan.vi_.
 
 ### Installation
 
